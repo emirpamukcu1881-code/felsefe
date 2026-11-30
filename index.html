@@ -297,7 +297,7 @@ $('ch').innerHTML='';$('ch').style.visibility=n.bg=='cab'?'hidden':'';C={};$('op
 const m=n.c.length,sp=[[],[72],[58,84],[40,62,84]][m];const stay=lastId==='thales'&&id==='tales2';if(stay){C.ed=mk('ed',m?16:40);n.c.forEach((k,i)=>{C[k]=mk(k,sp[i])});fix()}else{C.ed=mk('ed',-15);n.c.forEach(k=>{C[k]=mk(k,115);fl(C[k],-1)});await sl(60);await Promise.all([mv(C.ed,m?16:40),...n.c.map((k,i)=>mv(C[k],sp[i]))]);fix()}lastId=id;
 for(const x of n.s)await beat(x);
 $('nm').textContent='';$('tx').className='nr';if(n.p)$('tx').innerHTML=n.p;else $('tx').textContent=n.q||'Ne yapacaksın?';
-
+if(n.inp){$('nm').textContent='';$('tx').className='nr';$('tx').textContent=n.q;$('op').innerHTML='<input id="dv" class="dv" maxlength="140" placeholder="Tek cümleyle yaz..."><button class="b" id="dk">Gönder ▶</button>';$('dk').onclick=submitDec;$('pn').scrollTop=0;return}
 let os=n.o.filter(o=>!o.c||cond(id,o));if(os.length>4)os=os.slice(0,3).concat(os[os.length-1]);
 os.forEach(o=>{const e=document.createElement('button');e.className='b';e.textContent=o.l;e.onclick=()=>pick(o);$('op').appendChild(e)});if(n.q)startCD(os);$('pn').scrollTop=0}
 let cdT=0;function startCD(os){clearInterval(cdT);let s=10;$('nm').textContent='⏳ '+s;cdT=setInterval(()=>{s--;if(s<=0){clearInterval(cdT);$('nm').textContent='';if(!lock)pick(os[Math.floor(Math.random()*os.length)])}else $('nm').textContent='⏳ '+s},1000)}
@@ -307,10 +307,14 @@ const em=$('em');em.className='';em.textContent=EM[o.s]||'✨';void em.offsetWid
 for(const x of o.r||[])await beat(x);
 if(/^dl/.test(o.n)||o.n=='sinif'||o.n=='bas'||o.n=='tales2')return put(o.n);await go(o.n)}
 async function go(nx){const p=$('pt');p.className='on';S.boing();await mv(C.ed,82);for(const k in C)C[k].classList.add('suck');await sl(750);$('fl').className='';void $('fl').offsetWidth;$('fl').className='fl';await sl(300);p.className='';put(nx)}
+const AI_KEY='';const AI_URL='https://api.groq.com/openai/v1/chat/completions';const AI_MODEL='llama-3.3-70b-versatile';
+const FB=[['ka','Bunu herkes için geçerli bir yasa yapabilir misin?'],['ni','Bu senin değerin mi, yoksa sürünün sana öğrettiği mi?'],['so','Peki bunu nasıl bildin?']];
+async function askAI(u){if(!AI_KEY)return [];try{const r=await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+AI_KEY},body:JSON.stringify({model:AI_MODEL,messages:[{role:'system',content:'Sen Eda Hoca\'n\u0131n s\u0131n\u0131f\u0131ndaki felsefe filozoflar\u0131n\u0131n sesisin (Sokrates so, Platon pl, Diyojen di, Aristoteles ar, Kant ka, Nietzsche ni). \u00d6\u011frencinin c\u00fcmlesine her biri k\u0131sa bir T\u00fcrk\u00e7e ele\u015ftiriyle yan\u0131t versin. Sadece JSON dizi d\u00f6nd\u00fcr: [{"f":"so","t":"..."}], en fazla 3 \u00f6\u011fe, her biri 20 kelimeden k\u0131sa.'},{role:'user',content:u}]})});const j=await r.json();const a=JSON.parse(j.choices[0].message.content.replace(/```json|```/g,'').trim());return a.slice(0,3).map(x=>[x.f,x.t])}catch(e){console.error('AI hatası:',e);return []}}
+async function submitDec(){if(lock)return;const v=($('dv').value||'').trim();if(!v)return;lock=1;U=v.length>90?v.slice(0,90)+'…':v;$('op').innerHTML='';
 
 
 
 put('sinifson')}
-$('mu').onclick=()=>{mute=!mute;$('mu').textContent=mute?'🔇':'🔊'};
+$('mu').onclick=()=>{mute=!mute;$('mu').textContent=mute?'🔇':'🔊'};if($('tst'))$('tst').onclick=async()=>{lock=1;typing=0;skip=0;tapR=null;clearInterval(cdT);await put('dec');lock=0;const R=await askAI('Zaman geri alınamayan tek hazinedir.');if(!R.length){$('nm').textContent='';$('tx').className='nr';$('tx').textContent=AI_KEY?'AI yanıt vermedi: istek başarısız (tarayıcı konsolunda ayrıntı var).':'AI anahtarı boş, ara katman bağlı değil. Bu yüzden eleştiri gelmez.'}else for(const x of R)await beat(x)};
 put('bas');
 </script></body></html>
